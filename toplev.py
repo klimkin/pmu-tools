@@ -4339,6 +4339,8 @@ def model_setup(runner, cpuname, pe, kernel_version):
         import lnl_lnc_ratios
         model = lnl_lnc_ratios
         setup_metrics(model, runner.pmu)
+        # kernel schedules ocr on 0-3 only, the event list says 0-9
+        ectx.constraint_patterns.append(("OCR.", "0,1,2,3", ))
     elif (cpuname in ("lnl", "arl") and atom_pmu) or cpuname == "lnl-skt":
         import lnl_skt_ratios
         model = lnl_skt_ratios
